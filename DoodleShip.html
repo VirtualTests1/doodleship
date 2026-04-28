@@ -6,7 +6,7 @@
 	</head>
 	<body>
 		<div class = "info">
-			<p>PLAYER-<span id="name"></span> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp SCORE-<span id="score">0</span> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp COMBO-<span id="combo">0</span>x</p>
+			<p>PLAYER-<span id="name" class="clickable" title="Click to change name"></span> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp SCORE-<span id="score">0</span> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp COMBO-<span id="combo">0</span>x</p>
 		</div>
 		<div class="combo-indicator" id="comboIndicator"></div>
 		<div class = "game-window" id="gameWindow">
@@ -18,6 +18,11 @@
 		<div class="tutorial-overlay" id="tutorialOverlay">
 			<div class="tutorial-box">
 				<h2>Welcome to Space Dodge!</h2>
+				<div class="name-input-section">
+					<label for="playerNameInput">Player Name:</label>
+					<input type="text" id="playerNameInput" maxlength="20" placeholder="Enter your name" value="Player">
+					<button id="setNameBtn">Set Name</button>
+				</div>
 				<p class="tutorial-text">Use keyboard or mouse to control your spaceship:</p>
 				<div class="controls-grid">
 					<div class="control-item">
@@ -47,12 +52,41 @@
 				</div>
 				<p class="tutorial-tip">💡 Dodge falling blocks to score points!</p>
 				<p class="tutorial-tip">🔥 Chain dodges for COMBO bonuses!</p>
+				<div class="obstacle-info">
+					<h3>Block Types:</h3>
+					<div class="obstacle-legend">
+						<div class="legend-item">
+							<span class="legend-block block-normal"></span>
+							<span>Normal - Basic block</span>
+						</div>
+						<div class="legend-item">
+							<span class="legend-block block-diagonal"></span>
+							<span>Diagonal - Moves sideways</span>
+						</div>
+						<div class="legend-item">
+							<span class="legend-block block-tracking"></span>
+							<span>Tracking - Follows you!</span>
+						</div>
+						<div class="legend-item">
+							<span class="legend-block block-slow"></span>
+							<span>Slow - Easy points</span>
+						</div>
+						<div class="legend-item">
+							<span class="legend-block block-splitter"></span>
+							<span>Splitter - May multiply!</span>
+						</div>
+					</div>
+				</div>
 				<button id="startGameBtn">START GAME</button>
 			</div>
 		</div>
 		<div class="game-over-overlay" id="gameOverOverlay">
 			<div class="game-over-box">
 				<h2>GAME OVER</h2>
+				<div class="name-change-section">
+					<input type="text" id="newPlayerNameInput" maxlength="20" placeholder="New name...">
+					<button id="changeNameBtn">Change Name</button>
+				</div>
 				<p>Final Score: <span id="finalScore">0</span></p>
 				<p>Max Combo: <span id="maxCombo">0</span>x</p>
 				<button id="restartBtn">PLAY AGAIN</button>

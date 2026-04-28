@@ -26,6 +26,16 @@ body {
     color: LightGreen;
 }
 
+.info > p > span.clickable {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dashed;
+}
+
+.info > p > span.clickable:hover {
+    color: #00ffff;
+}
+
 .game-window {
     border: 10px Solid Red;
     height: 89vh;
@@ -354,6 +364,130 @@ body {
     text-shadow: 0 0 5px #ffdd00;
 }
 
+.name-input-section {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.name-input-section label {
+    color: #00ffff;
+    font-size: 1rem;
+}
+
+.name-input-section input[type="text"],
+.name-change-section input[type="text"] {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    padding: 8px 15px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-family: Fantasy;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.name-input-section input[type="text"]:focus,
+.name-change-section input[type="text"]:focus {
+    border-color: #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+}
+
+.name-input-section button,
+.name-change-section button {
+    background: linear-gradient(135deg, #00ffff 0%, #0088cc 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    font-family: Fantasy;
+    transition: all 0.3s ease;
+}
+
+.name-input-section button:hover,
+.name-change-section button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+.obstacle-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.obstacle-info h3 {
+    color: #00ffff;
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    text-align: left;
+}
+
+.obstacle-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaaaaa;
+    font-size: 0.8rem;
+}
+
+.legend-block {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid rgba(255, 0, 0, 0.5);
+}
+
+.legend-block.block-normal {
+    background-color: Yellow;
+    box-shadow: 0 0 5px Yellow;
+}
+
+.legend-block.block-diagonal {
+    background-color: Orange;
+    box-shadow: 0 0 5px Orange;
+}
+
+.legend-block.block-tracking {
+    background-color: Red;
+    box-shadow: 0 0 5px Red;
+}
+
+.legend-block.block-slow {
+    background-color: Cyan;
+    box-shadow: 0 0 5px Cyan;
+}
+
+.legend-block.block-splitter {
+    background-color: Magenta;
+    box-shadow: 0 0 5px Magenta;
+}
+
+.name-change-section {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
 #startGameBtn {
     background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
     border: none;
@@ -456,6 +590,8 @@ body {
     
     .tutorial-box {
         padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
     }
     
     .tutorial-box h2 {
@@ -468,5 +604,14 @@ body {
     
     .combo-indicator {
         font-size: 5vw;
+    }
+    
+    .name-input-section,
+    .name-change-section {
+        flex-direction: column;
+    }
+    
+    .obstacle-legend {
+        grid-template-columns: 1fr;
     }
 }
